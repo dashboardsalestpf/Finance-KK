@@ -73,7 +73,7 @@ def append_to_database(new_data):
             row["PIC"],
             row["KETERANGAN"],
             row["NOMINAL"],
-            row.get("GANTUNG", "Not Done"),
+            row.get("GANTUNG", ""),
             row.get("AP INVOICE", ""),
             row.get("OUTGOING", ""),
             row.get("INCOMING", ""),
