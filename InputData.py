@@ -32,6 +32,7 @@ EXPECTED_COLUMNS = [
     "AP INVOICE",
     "OUTGOING",
     "INCOMING",
+    "REKONSAL",
     "100000",
     "75000",
     "50000",
@@ -76,6 +77,7 @@ def append_to_database(new_data):
             row.get("AP INVOICE", ""),
             row.get("OUTGOING", ""),
             row.get("INCOMING", ""),
+            row.get("REKONSAL", ""),
             row["100000"],
             row["75000"],
             row["50000"],
@@ -149,47 +151,6 @@ else:
     seq = last_num + 1
 Code = f"{prefix}{seq:04d}"
 
-# def make_key(branch, source, vendor, invoice, date):
-#     return f"{branch}|{source}|{vendor}|{invoice}|{pd.to_datetime(date)}"
-
-# existing_keys = df_live.apply(
-#     lambda r: make_key(
-#         r["Branch"],
-#         r["Source"],
-#         r["Vendor"],
-#         r["No Invoice"],
-#         r["Payment Date"]
-#     ),
-#     axis=1
-# ).astype(str)
-
-# current_key = make_key(Branch, Source, Vendor, No_Invoice, Date2)
-
-# is_duplicate = current_key in set(existing_keys)
-
-# # 🔥 LIVE WARNING (shows before submit)
-# if is_duplicate:
-#     st.warning("⚠️ Duplicate detected! This combination already exists.")
-
-# # 🔥 DISABLE BUTTON BEFORE SUBMIT
-# if st.button("Submit", disabled=is_duplicate):
-#     new_data = pd.DataFrame({
-#         "Branch": [Branch],
-#         "Source": [Source],
-#         "Tanggal Terima": [Date],
-#         "Vendor": [Vendor],
-#         "No Invoice": [No_Invoice],
-#         "Keterangan": [Keterangan],
-#         "Nominal": [Price],
-#         "Payment Date": [Date2],
-#         "Payment Code": [Code],
-#         "Invoice": ["Not Done"],
-#         "FP": ["Not Done"],
-#         "Surat Jalan": ["Not Done"],
-#         "Refund": ["No Refund"],
-#         "Notes": [""]
-#     })
-
 if st.button("Submit",):
     new_data = pd.DataFrame({
         "TANGGAL" : [Date],
@@ -202,6 +163,7 @@ if st.button("Submit",):
         "AP INVOICE" : [""],
         "OUTGOING" : [""],
         "INCOMING" : [""],
+        "REKONSAL" : [""],
         "100000" : [Pecahan100000],
         "75000" : [Pecahan75000],
         "50000" : [Pecahan50000],

@@ -45,7 +45,7 @@ if st.button("Reload Data"):
     df, df2 = loading_data()
     st.rerun()
 
-editable_cols = ["GANTUNG", "AP INVOICE", "OUTGOING", "INCOMING"]
+editable_cols = ["GANTUNG", "AP INVOICE", "OUTGOING", "INCOMING", "REKONSAL"]
 
 edited_df = st.data_editor(
     df,
@@ -56,7 +56,7 @@ edited_df = st.data_editor(
             "GANTUNG",
             options=["Not Done", "Done"],
         ),
-        "AP INVOICE": st.column_config.SelectboxColumn(
+        "AP INVOICE": st.column_config.TextColumn(
             "AP INVOICE",
         ),
         "OUTGOING": st.column_config.TextColumn(
@@ -64,6 +64,9 @@ edited_df = st.data_editor(
         ),
         "INCOMING": st.column_config.TextColumn(
             "INCOMING",
+        ),
+        "REKONSAL": st.column_config.TextColumn(
+            "REKONSAL",
         ),
     },
     disabled=[col for col in df.columns if col not in editable_cols]
