@@ -48,7 +48,7 @@ if st.button("Reload Data"):
 editable_cols = ["GANTUNG", "AP INVOICE", "OUTGOING", "INCOMING", "REKONSAL"]
 
 edited_df = st.data_editor(
-    df,
+    df.drop(columns=["NOMOR TICKET"]),
     use_container_width=True,
     hide_index=True,
     column_config={

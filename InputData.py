@@ -89,6 +89,7 @@ def append_to_database(new_data):
             row["500"],
             row["200"],
             row["100"],
+            row["NOMOR TICKET"]
         ])
 
 st.title("Input Data")
@@ -134,6 +135,8 @@ with col2:
     st.markdown("<div style='margin-top: 20px;'></div>", unsafe_allow_html=True)
     st.success(f"Total Nominal: Rp {Nominal:,.0f}")
 
+Ticket = st.text_input("NOMOR TICKET")
+
 x = "IN" if Status == "Incoming" else "OUT"
 prefix = f"KK/{yyyymm}/{x}/"
 df_live = df
@@ -174,7 +177,8 @@ if st.button("Submit",):
         "1000" : [Pecahan1000],
         "500" : [Pecahan500],
         "200" : [Pecahan200],
-        "100" : [Pecahan100]
+        "100" : [Pecahan100],
+        "NOMOR TICKET" : [Ticket]
     })
     append_to_database(new_data)
     st.success("Data submitted successfully!")
