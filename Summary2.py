@@ -23,7 +23,7 @@ def connect_gsheet(x):
 # ----- Load Google Sheet into DataFrame -----
 def load_data(x):
     sheet = connect_gsheet(x)
-    values = sheet.get_all_values()
+    values = sheet.get_all_values(value_render_option="UNFORMATTED_VALUE")
     headers = values[0]
     rows = values[1:]
     df = pd.DataFrame(rows, columns=headers)
